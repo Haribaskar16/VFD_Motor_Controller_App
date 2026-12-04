@@ -10,8 +10,8 @@ let lastCommandTime = 0;
 let commandVersion = 0;
 let pollInProgress = false;
 
-const POLL_INTERVAL = 4000;
-const COMMAND_SETTLE_TIME = 5000;
+const POLL_INTERVAL = 1000;
+const COMMAND_SETTLE_TIME = 3000;
 
 function toast(message) {
     const el = $("toast");
