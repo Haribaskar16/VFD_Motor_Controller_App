@@ -1,0 +1,19 @@
+{
+  "name": "delta-vfd-esp32-blynk-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Web dashboard and server-side Blynk bridge for a Delta VFD controlled by ESP32",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "helmet": "^8.0.0",
+    "express-rate-limit": "^7.5.0",
+    "dotenv": "^16.4.7"
+  }
+}

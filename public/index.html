@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <title>Delta VFD Control</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark">Δ</div><div><div class="eyebrow">INDUSTRIAL CONTROL</div><h1>Delta VFD <span>Dashboard</span></h1></div></div>
+      <div class="connection"><span class="pulse" id="connectionDot"></span><span id="connectionText">Connecting to cloud…</span></div>
+    </header>
+
+    <section class="hero">
+      <div><p class="eyebrow">REMOTE MOTOR MANAGEMENT</p><h2>Control your drive.<br><em>From anywhere.</em></h2><p class="sub">A simple control panel connected through your ESP32 and Blynk Cloud.</p></div>
+      <div class="hero-orbit"><div class="orbit-ring"></div><div class="motor-icon"><div class="motor-core">M</div><span class="motor-line"></span></div><div class="orbit-label">VFD / ESP32</div></div>
+    </section>
+
+    <section class="dashboard">
+      <article class="panel run-panel">
+        <div class="panel-head"><div><p class="eyebrow">DRIVE COMMAND</p><h3>Motor power</h3></div><span class="tag" id="runTag">STOPPED</span></div>
+        <div class="motor-state"><div class="status-ring" id="statusRing"><div class="status-core"><span id="stateIcon">Ⅱ</span></div></div><div><div class="state-title" id="stateTitle">Motor stopped</div><div class="muted" id="stateDescription">Drive is not running</div></div></div>
+        <button class="power-button" id="powerButton" type="button"><span class="power-symbol">⏻</span><span id="powerButtonText">START MOTOR</span></button>
+        <p class="hint">Uses Blynk datastream V0</p>
+      </article>
+
+      <article class="panel speed-panel">
+        <div class="panel-head"><div><p class="eyebrow">FREQUENCY COMMAND</p><h3>Motor speed</h3></div><span class="tag tag-blue">V1 · Hz</span></div>
+        <div class="speed-readout"><strong id="speedValue">0.0</strong><span>Hz</span></div>
+        <input id="speedSlider" class="speed-slider" type="range" min="0" max="50" step="0.1" value="0" aria-label="Motor frequency">
+        <div class="range-labels"><span id="minLabel">0 Hz</span><span id="maxLabel">50 Hz</span></div>
+        <div class="speed-actions"><button class="secondary-button" id="applySpeed" type="button">Apply speed</button><span class="muted" id="speedHint">Adjust the slider, then apply.</span></div>
+        <p class="hint">One frequency setting only · Uses Blynk datastream V1</p>
+      </article>
+    </section>
+
+    <section class="bottom-row">
+      <div class="info-card"><span class="info-icon">↗</span><div><div class="eyebrow">CONTROL PATH</div><strong>Website → Blynk → ESP32 → VFD</strong></div></div>
+      <div class="info-card"><span class="info-icon">◷</span><div><div class="eyebrow">LAST UPDATE</div><strong id="lastUpdate">Waiting for data</strong></div></div>
+    </section>
+    <footer>Delta VFD remote interface <span>•</span> Keep the physical emergency stop accessible.</footer>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
